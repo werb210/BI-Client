@@ -61,6 +61,19 @@ export const FIXTURES = {
   actionCenter: { outstanding: [], completed: [], outstandingCount: 0, canSubmit: false },
   progress: { progress: null },
   unread: { unreadCount: 0 },
+  // BI_CLIENT_DASHBOARD_v1 - one document still needed, so the home screen has one Upload button.
+  dashboard: {
+    applications: [{ publicId: "BRM-1", businessName: "Acme LLC" }],
+    application: { publicId: "BRM-1", businessName: "Acme LLC", updatedAt: null },
+    progress: { publicId: "BRM-1", headline: "We're reviewing your documents", detail: "We'll send it on once they're accepted.", updatedAt: null,
+      steps: [{ key: "application", label: "Application", state: "done" }, { key: "documents", label: "Documents", state: "current" }] },
+    documents: { uploadsOpen: true, outstanding: 1, items: [
+      { type: "loan_agreement", label: "Lender agreement or term sheet", why: "Shows the loan you guaranteed.", status: "needed", reason: null, filename: null, uploadedAt: null },
+      { type: "profit_loss", label: "Profit and loss statement", why: "Shows how the business earns.", status: "accepted", reason: null, filename: "pl.pdf", uploadedAt: null },
+    ] },
+    quote: null, policy: null, toSign: [],
+    profile: { name: "Pat Lee", email: "pat@example.com", phone: "+15555550100", businessName: "Acme LLC", businessAddress: null, website: null, lender: null },
+  },
   industries: { industries: [{ code: "construction", display_name: "Construction", wants_contract: true }] },
 };
 
@@ -78,6 +91,7 @@ const DEFAULT_ROUTES: ApiRoutes = [
   ["GET", /^\/applicants\/action-center\//, FIXTURES.actionCenter],
   ["GET", /^\/applicants\/me\/progress$/, FIXTURES.progress],
   ["GET", /^\/applicants\/messages\/unread-count$/, FIXTURES.unread],
+  ["GET", /^\/applicants\/me\/dashboard/, FIXTURES.dashboard],
   ["GET", /^\/applicants\/industries$/, FIXTURES.industries],
   ["POST", /.*/, {}],
 ];
@@ -119,7 +133,7 @@ export const PAGE_NAMES: PageName[] = [
 
 const PAGES: Record<PageName, { path: string; url: string; element: ReactElement; ready: string }> = {
   CoveragePage: { path: "/coverage/:applicationId", url: `/coverage/${APP_ID}`, element: <CoveragePage />, ready: "What do you need covered?" },
-  HomePage: { path: "/home", url: "/home", element: <HomePage />, ready: "You are signed in" },
+  HomePage: { path: "/home", url: "/home", element: <HomePage />, ready: "We're reviewing your documents" }, // BI_CLIENT_DASHBOARD_v1
   QuestionsPage: { path: "/questions/:applicationId", url: `/questions/${APP_ID}`, element: <QuestionsPage />, ready: "About you" },
   RequirementsPage: { path: "/requirements/:applicationId", url: `/requirements/${APP_ID}`, element: <RequirementsPage />, ready: "What your contract asks for" },
   ReviewPage: { path: "/review/:applicationId", url: `/review/${APP_ID}`, element: <ReviewPage />, ready: "Check this over" },

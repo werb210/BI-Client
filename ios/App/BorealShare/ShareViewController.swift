@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 
 @objc(ShareViewController)
 final class ShareViewController: UIViewController {
-    private let appGroup = "group.com.boreal.risk.client"
+    private let appGroup = "group.com.borealrisk.client"
     private let appName = "Boreal Risk"
     private let label = UILabel()
     private let button = UIButton(type: .system)

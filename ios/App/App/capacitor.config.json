@@ -1,5 +1,5 @@
 {
-	"appId": "com.boreal.risk.client",
+	"appId": "com.borealrisk.client",
 	"appName": "Boreal Risk",
 	"webDir": "dist",
 	"server": {

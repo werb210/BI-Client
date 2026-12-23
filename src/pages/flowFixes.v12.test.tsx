@@ -44,7 +44,7 @@ describe("v12 flow fixes", () => {
     fireEvent.change(code, { target: { value: "12345" } });
     expect(api.to("POST", "/applicants/otp/verify")).toHaveLength(0);
     fireEvent.change(code, { target: { value: "123456" } });
-    await expectLocation("/start");
+    await expectLocation("/home"); // BI_CLIENT_DASHBOARD_v1 - everyone lands on the home screen
     // One send per number and one check per code, never a repeat of either.
     expect(api.to("POST", "/applicants/otp/start")).toHaveLength(1);
     expect(api.to("POST", "/applicants/otp/verify")).toHaveLength(1);

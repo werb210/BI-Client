@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const IOS = "ios/App";
-const GROUP = "group.com.boreal.risk.client";
+const GROUP = "group.com.borealrisk.client";
 const read = (p: string) => readFileSync(IOS + "/" + p, "utf8");
 
 describe("share extension hand-over", () => {
