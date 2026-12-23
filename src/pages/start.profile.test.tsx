@@ -137,12 +137,11 @@ describe("sign-in leads into step 1", () => {
     fireEvent.change(code, { target: { value: "123456" } });
   }
 
-  it("uses /start as the normal post-OTP fallback", async () => {
+  // BI_CLIENT_DASHBOARD_v1 - US PGI only: an applicant with no submitted application also lands on the home screen.
+  it("sends an applicant with no submitted application home too", async () => {
     await signInWithTextCode();
-    expect(await screen.findByRole("heading", { name: "Tell us who you are" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Home screen" })).toBeTruthy();
     expect(get).toHaveBeenCalledWith("/applicants/me/progress");
-    // The step 1 screen shows the phone the sign-in just stored.
-    expect(await screen.findByText("+17805551212")).toBeTruthy();
   });
 
   it("sends an applicant who already submitted to /home instead", async () => {

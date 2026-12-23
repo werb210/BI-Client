@@ -8,9 +8,10 @@ import { consumeNativeDestination } from "@/native/deepLinks";
 
 type Progress = { steps?: Array<{ key?: string; state?: string }> } | null;
 
-export function destinationFor(progress: Progress): "/home" | "/start" {
-  // The first progress step, "Application", is done once the applicant submitted.
-  return progress?.steps?.[0]?.state === "done" ? "/home" : "/start";
+// BI_CLIENT_DASHBOARD_v1 (Todd 2026-12-23) - the app is for US PGI applicants only. Everyone lands on the home screen,
+// which shows their application, or a button to start one on the website's short PGI form.
+export function destinationFor(_progress: Progress): "/home" {
+  return "/home";
 }
 
 export async function signedInDestination(): Promise<string> {
@@ -20,6 +21,6 @@ export async function signedInDestination(): Promise<string> {
     const r = await api.get<{ progress: Progress }>("/applicants/me/progress");
     return destinationFor(r?.progress ?? null);
   } catch {
-    return "/start";
+    return "/home";
   }
 }

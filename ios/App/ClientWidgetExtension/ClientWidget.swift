@@ -5,7 +5,7 @@ import WidgetKit
 import SwiftUI
 import Security
 
-private let suite = "group.com.boreal.risk.client"
+private let suite = "group.com.borealrisk.client"
 let borealNavy = Color(red: 11 / 255, green: 31 / 255, blue: 58 / 255)
 let borealGold = Color(red: 201 / 255, green: 162 / 255, blue: 74 / 255)
 let borealGreen = Color(red: 134 / 255, green: 219 / 255, blue: 157 / 255)
@@ -122,8 +122,8 @@ enum RiskWidgetRefresher {
 // BI_CLIENT_v789_WIDGET_KEYCHAIN - reads the sign-in token the app saved in the Keychain with
 // the App Group as access group (same item as WidgetTokenKeychain in AppDelegate.swift).
 enum WidgetTokenKeychain {
-    static let accessGroup = "group.com.boreal.risk.client"
-    static let service = "com.boreal.risk.client.widget-token"
+    static let accessGroup = "group.com.borealrisk.client"
+    static let service = "com.borealrisk.client.widget-token"
     static let account = "applicant"
     private static var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,

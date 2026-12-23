@@ -38,7 +38,7 @@ assert(new Set(configurations.map(({ name }) => name)).size === 2, "The App targ
 const normalise = (settings) => settings.replace(/\s+/g, " ");
 for (const { name, settings: rawSettings } of configurations) {
   const settings = normalise(rawSettings);
-  assert(settings.includes("PRODUCT_BUNDLE_IDENTIFIER = com.boreal.risk.client;"), `${name} App bundle ID changed`);
+  assert(settings.includes("PRODUCT_BUNDLE_IDENTIFIER = com.borealrisk.client;"), `${name} App bundle ID changed`);
   assert(settings.includes('TARGETED_DEVICE_FAMILY = "1,2";'), `${name} App must support iPhone and iPad`);
   assert(settings.includes("SDKROOT = iphoneos;"), `${name} App SDK must be iOS`);
   assert(settings.includes('SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";'), `${name} App must support iOS devices and simulators`);

@@ -2,14 +2,13 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 const apiGet = vi.hoisted(() => vi.fn());
 const apiRequest = vi.hoisted(() => vi.fn(async () => ({})));
 vi.mock("@/api/client", () => ({ api: { get: apiGet, post: vi.fn() }, apiRequest }));
 
 import ActionCenter from "@/components/ActionCenter";
-import HomePage from "@/pages/HomePage";
 import RequirementsPage from "@/pages/RequirementsPage";
 
 const read = (p: string) => readFileSync(p, "utf-8");
@@ -25,10 +24,6 @@ const center = (applicationId?: string) => ({
   canSubmit: false,
 });
 
-function Where() {
-  const loc = useLocation();
-  return <div data-testid="where">{loc.pathname}</div>;
-}
 
 beforeEach(() => { apiGet.mockReset(); apiRequest.mockClear(); });
 afterEach(() => cleanup());
@@ -74,30 +69,8 @@ describe("Action Center actions", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
-  it("is on the home screen, resolved server-side with me", async () => {
-    apiGet.mockImplementation(async (path: string) => {
-      if (path === "/applicants/action-center/me") return center("APP-9");
-      if (path === "/applicants/me/progress") return { progress: null };
-      throw new Error("unexpected " + path);
-    });
-    const renderHome = () => render(
-      <MemoryRouter initialEntries={["/home"]}>
-        <Routes>
-          <Route path="/home" element={<HomePage />} />
-          <Route path="*" element={<Where />} />
-        </Routes>
-      </MemoryRouter>,
-    );
-    renderHome();
-    fireEvent.click(await screen.findByRole("button", { name: "Upload" }));
-    expect(screen.getByTestId("where").textContent).toBe("/requirements/APP-9");
-    expect(apiGet).toHaveBeenCalledWith("/applicants/action-center/me");
-    cleanup();
-
-    renderHome();
-    fireEvent.click(await screen.findByRole("button", { name: "Answer" }));
-    expect(screen.getByTestId("where").textContent).toBe("/questions/APP-9");
-  });
+  // BI_CLIENT_DASHBOARD_v1 - the home screen now lists the documents itself (one dashboard call); the Action Center
+  // stays on the requirements page only.
 
   it("still leaves the requirements page mount untouched (no action buttons there)", async () => {
     apiGet.mockImplementation(async (path: string) => {

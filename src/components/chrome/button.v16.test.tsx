@@ -12,7 +12,7 @@ const WHITE = rgb("#ffffff");
 // The main action each page offers once it has loaded.
 const PRIMARY: Record<PageName, string> = {
   CoveragePage: "Continue with 1",
-  HomePage: "Upload my subcontract",
+  HomePage: "Upload",
   QuestionsPage: "Continue",
   RequirementsPage: "Choose your coverage",
   ReviewPage: "Submit my application",
@@ -56,7 +56,7 @@ describe("interactive states", () => {
   // apply to the rendered button in that state.
   it("an inline-styled gold button lightens to #cfa953 on hover", async () => {
     await renderLoadedPage("HomePage");
-    const button = screen.getByRole("button", { name: "Upload my subcontract" });
+    const button = screen.getByRole("button", { name: "Upload" });
     expect(declared(stateRules(button, "hover"), "background")).toBe("#cfa953");
   });
 
@@ -69,7 +69,7 @@ describe("interactive states", () => {
 
   it("buttons press down 1px while active, but not when disabled", async () => {
     await renderLoadedPage("HomePage");
-    const button = screen.getByRole("button", { name: "Upload my subcontract" });
+    const button = screen.getByRole("button", { name: "Upload" });
     expect(declared(stateRules(button, "active"), "transform")).toBe("translateY(1px)");
     button.setAttribute("disabled", "");
     expect(declared(stateRules(button, "active"), "transform")).toBe("");

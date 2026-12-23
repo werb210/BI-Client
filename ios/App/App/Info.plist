@@ -22,7 +22,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.boreal.risk.client</string>
+			<string>com.borealrisk.client</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>borealrisk</string>

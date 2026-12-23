@@ -20,8 +20,9 @@ describe("wiring", () => {
     expect(component).toContain('api.get<{ progress: ApplicantProgress | null }>("/applicants/me/progress")');
     expect(component).toContain('addEventListener("boreal:native-resume"');
   });
-  it("sits above the Action Center on the home screen", () => {
-    expect(home.indexOf("<ApplicationProgress />")).toBeGreaterThan(-1);
-    expect(home.indexOf("<ApplicationProgress />")).toBeLessThan(home.indexOf("<ActionCenter"));
+  // BI_CLIENT_DASHBOARD_v1 - the home screen draws the same steps from its one dashboard call, at the top.
+  it("draws the steps at the top of the home screen", () => {
+    expect(home.indexOf("<ProgressSteps")).toBeGreaterThan(-1);
+    expect(home.indexOf("<ProgressSteps")).toBeLessThan(home.indexOf('data-testid="documents"'));
   });
 });

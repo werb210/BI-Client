@@ -107,7 +107,7 @@ enum BorealRiskPushCategories {
 // records the HTTP status for the app to read the next time it opens.
 final class BackgroundSender: NSObject, URLSessionTaskDelegate {
     static let shared = BackgroundSender()
-    static let sessionIdentifier = "com.boreal.risk.client.background-sync"
+    static let sessionIdentifier = "com.borealrisk.client.background-sync"
     var systemCompletion: (() -> Void)?
     private let resultsKey = "boreal.backgroundSync.results"
     private let lock = NSLock()
@@ -246,7 +246,7 @@ public class ClientWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "ClientWidget"
     // BI_CLIENT_BLOCK_v613 - explicit type: an inferred [CAPPluginMethod?] breaks CAPBridgedPlugin conformance.
     public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise)]
-    private let suite = "group.com.boreal.risk.client"
+    private let suite = "group.com.borealrisk.client"
     @objc func update(_ call: CAPPluginCall) {
         let stage = call.getString("stage") ?? "Application in progress"
         let count = max(0, min(99, call.getInt("toDoCount") ?? 0))
@@ -268,8 +268,8 @@ public class ClientWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     private func publishShortcuts(stage: String, count: Int) {
         DispatchQueue.main.async { // BI_CLIENT_BLOCK_v613 - UIKit on the main thread
         UIApplication.shared.shortcutItems = [
-            UIApplicationShortcutItem(type: "com.boreal.risk.client.status", localizedTitle: "Application status", localizedSubtitle: "\(stage) · \(count) to do", icon: UIApplicationShortcutIcon(systemImageName: "checklist"), userInfo: ["url": "borealrisk://home" as NSSecureCoding]),
-            UIApplicationShortcutItem(type: "com.boreal.risk.client.upload", localizedTitle: "Upload document", localizedSubtitle: "Upload a requested document", icon: UIApplicationShortcutIcon(type: .capturePhoto), userInfo: ["url": "borealrisk://upload" as NSSecureCoding])
+            UIApplicationShortcutItem(type: "com.borealrisk.client.status", localizedTitle: "Application status", localizedSubtitle: "\(stage) · \(count) to do", icon: UIApplicationShortcutIcon(systemImageName: "checklist"), userInfo: ["url": "borealrisk://home" as NSSecureCoding]),
+            UIApplicationShortcutItem(type: "com.borealrisk.client.upload", localizedTitle: "Upload document", localizedSubtitle: "Upload a requested document", icon: UIApplicationShortcutIcon(type: .capturePhoto), userInfo: ["url": "borealrisk://upload" as NSSecureCoding])
         ]
         }
     }
@@ -279,8 +279,8 @@ public class ClientWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
 // widget extension through the Keychain with the App Group as access group (the same
 // helper is in ClientWidget.swift). Readable after the first unlock, never migrated.
 enum WidgetTokenKeychain {
-    static let accessGroup = "group.com.boreal.risk.client"
-    static let service = "com.boreal.risk.client.widget-token"
+    static let accessGroup = "group.com.borealrisk.client"
+    static let service = "com.borealrisk.client.widget-token"
     static let account = "applicant"
     private static var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
@@ -315,7 +315,7 @@ enum SharedInboxDelivery {
     static var deliveredOnce = false
     static func deliver() {
         let fm = FileManager.default
-        guard let base = fm.containerURL(forSecurityApplicationGroupIdentifier: "group.com.boreal.risk.client") else { return }
+        guard let base = fm.containerURL(forSecurityApplicationGroupIdentifier: "group.com.borealrisk.client") else { return }
         let inbox = base.appendingPathComponent("SharedInbox", isDirectory: true)
         guard let folders = try? fm.contentsOfDirectory(at: inbox, includingPropertiesForKeys: nil), !folders.isEmpty else { return }
         let outDir = fm.temporaryDirectory.appendingPathComponent("Shared", isDirectory: true)
