@@ -20,7 +20,7 @@ export type Dashboard = {
   progress?: ApplicantProgress;
   documents?: { uploadsOpen: boolean; outstanding: number; items: DocItem[] };
   quote?: { loanAmount: number | null; coverageAmount: number | null; coveragePercent: number | null; annualPremium: number | null; validUntil: string | null } | null;
-  policy?: { policyNumber: string | null; status: string; startDate: string | null; renewalDate: string | null; annualPremium: number | null } | null;
+  policy?: { policyNumber: string | null; status: string; startDate: string | null; renewalDate: string | null; annualPremium: number | null; documents?: Array<{ id: string; filename: string; uploadedAt: string | null }> } | null;
   toSign?: Array<{ id: string; title: string; status: string; signedAt: string | null }>;
   profile?: { name: string | null; email: string | null; phone: string | null; businessName: string | null; businessAddress: string | null; website: string | null; lender: string | null };
 };
@@ -47,6 +47,33 @@ const STATUS_WORDS: Record<DocItem["status"], { text: string; color: string; bg:
   received: { text: "Received, being checked", color: "#0B1F3A", bg: "#E8EEF6" },
   accepted: { text: "Accepted", color: "#166534", bg: "#DCFCE7" },
 };
+
+// BI_CLIENT_POLICY_DOCS_v1 - fetch the file with the sign-in token and show it in a viewer over the screen.
+async function openPolicyDoc(id: string, filename: string) {
+  const { ENV } = await import("@/env");
+  const { getCachedToken } = await import("@/auth/token");
+  const token = getCachedToken();
+  const res = await fetch(`${ENV.API_BASE}${ENV.API_PREFIX}/applicants/me/policy-documents/${encodeURIComponent(id)}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (!res.ok) { window.alert("That document could not be opened. Please try again."); return; }
+  const url = URL.createObjectURL(await res.blob());
+  const wrap = document.createElement("div");
+  wrap.setAttribute("data-testid", "policy-viewer");
+  wrap.style.cssText = "position:fixed;inset:0;z-index:1000;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)";
+  const bar = document.createElement("div");
+  bar.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #E2E8F0;font-weight:600";
+  bar.textContent = filename;
+  const close = document.createElement("button");
+  close.textContent = "Close";
+  close.type = "button";
+  close.onclick = () => { wrap.remove(); URL.revokeObjectURL(url); };
+  bar.appendChild(close);
+  const frame = document.createElement("iframe");
+  frame.src = url;
+  frame.title = filename;
+  frame.style.cssText = "flex:1;border:0;width:100%";
+  wrap.append(bar, frame);
+  document.body.appendChild(wrap);
+}
 
 async function openOutside(url: string) {
   try {
@@ -251,6 +278,16 @@ export default function HomePage() {
               <div style={row}><span>Start date</span><strong>{longDate(d.policy.startDate)}</strong></div>
               <div style={row}><span>Renewal date</span><strong>{longDate(d.policy.renewalDate)}</strong></div>
               <div style={row}><span>Annual premium</span><strong>{usd(d.policy.annualPremium)}</strong></div>
+              {/* BI_CLIENT_POLICY_DOCS_v1 - the policy papers, opened inside the app */}
+              {d.policy.documents?.length ? (
+                <div data-testid="policy-docs" style={{ marginTop: 12 }}>
+                  <div style={{ fontWeight: 600, marginBottom: 6 }}>Policy documents</div>
+                  {d.policy.documents.map((doc) => (
+                    <button key={doc.id} type="button" className="bi-btn bi-btn--secondary" style={{ display: "block", width: "100%", marginBottom: 6, textAlign: "left" }}
+                      onClick={() => void openPolicyDoc(doc.id, doc.filename)}>{doc.filename}</button>
+                  ))}
+                </div>
+              ) : <p style={{ fontSize: 13, color: HINT_TEXT, marginBottom: 0 }}>Your policy documents will appear here once the insurer issues them.</p>}
             </section>
           ) : d.quote ? (
             <section className="bi-card" data-testid="quote" style={{ marginBottom: 16 }}>
